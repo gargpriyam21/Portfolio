@@ -419,17 +419,18 @@ export const profile = {
       demo: '',
     },
     {
-      name: 'Art Gallery',
+      name: 'PALS Art Gallery',
       category: 'Web, personal',
-      year: '2019',
+      year: '2026',
       photo: 'project-art-gallery', // a real photo, if added, replaces the drawn cover
       cover: 'art-gallery',
-      problem: 'I wanted one place to show my pencil sketches and drawings.',
+      problem: 'I wanted my drawings in one place, in a form that feels like flipping through the real sketchbook.',
       description:
-        'A website from my college years that showcases my sketches: a gallery page, a catalogue rendered from XML with XSL, and a contact form with JavaScript validation.',
-      tech: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'XML'],
+        'My sketches as a spiral sketchbook you can flip through: pages turn over the spiral, the pad turns sideways for portrait drawings, a ruler works as the page index and every page has its own link. First built in college, rebuilt in React.',
+      tech: ['React', 'Vite', 'JavaScript', 'CSS', 'GitHub Actions'],
       repo: 'https://github.com/gargpriyam21/Art-Gallery',
-      demo: '',
+      demo: 'https://gargpriyam21.github.io/Art-Gallery/',
+      demoLabel: 'Open the sketchbook',
     },
   ],
 

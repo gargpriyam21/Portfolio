@@ -13,7 +13,11 @@ function ProjectCard({ project, wide = false }) {
       }`}
     >
       {photoUrl(project.photo) || !project.cover ? (
-        <Photo name={project.photo} alt={`${project.name} screenshot`} className="aspect-[16/9] w-full border-b border-line" />
+        <Photo
+          name={project.photo}
+          alt={`${project.name} screenshot`}
+          className={`aspect-[16/9] w-full border-b border-line ${wide ? 'lg:aspect-auto lg:h-full lg:min-h-72 lg:border-b-0 lg:border-r' : ''}`}
+        />
       ) : (
         <ProjectCover
           id={project.cover}
