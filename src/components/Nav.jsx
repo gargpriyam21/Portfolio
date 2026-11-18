@@ -12,6 +12,7 @@ import { openPalette, paletteShortcut } from './CommandPalette.jsx'
 export default function Nav({ sections, primary }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const barRef = useRef(null)
   const buttonRef = useRef(null)
   const theme = useTheme()
@@ -20,8 +21,16 @@ export default function Nav({ sections, primary }) {
   const initials = profile.name.split(/\s+/).map((w) => w[0]).join('')
 
   useEffect(() => {
+    // The bar slides away while you scroll down to read, and comes back as
+    // soon as you scroll up (or reach the top).
+    let lastY = window.scrollY
     const onScroll = () => {
-      setScrolled(window.scrollY > 8)
+      const y = window.scrollY
+      setScrolled(y > 8)
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 160)
+        lastY = y
+      }
       // Reading-progress bar: written straight to the element to avoid re-renders.
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (barRef.current) barRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
@@ -49,7 +58,12 @@ export default function Nav({ sections, primary }) {
     'inline-flex size-11 items-center justify-center rounded-xl text-fog transition-colors hover:bg-raise hover:text-paper'
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-out ${
+        hidden && !open ? '-translate-y-[110%]' : ''
+      }`}
+      onFocusCapture={() => setHidden(false)}
+    >
       <div ref={barRef} aria-hidden="true" className="h-0.5 origin-left scale-x-0 bg-accent" />
 
       <div className="shell pt-3">

@@ -384,64 +384,52 @@ function BrainTumour() {
   )
 }
 
-// ---- Art Gallery ------------------------------------------------------------------
-// A gallery page of framed pencil sketches (abstract, not the real drawings).
+// ---- PALS Art Gallery ---------------------------------------------------------------
+// A top-bound spiral sketchbook with a page turning over the spiral, an
+// abstract pencil sketch on the open page, and a pencil beside it.
 function ArtGallery() {
-  const frames = [
-    [96, 92, 'hatch'],
-    [262, 92, 'spiral'],
-    [428, 92, 'hills'],
-    [96, 214, 'hills'],
-    [262, 214, 'hatch'],
-    [428, 214, 'spiral'],
-  ]
-  const sketch = (kind, x, y) => {
-    if (kind === 'hatch')
-      return (
-        <g>
-          <clipPath id={`art-clip-${x}-${y}`}>
-            <circle cx={x + 58} cy={y + 46} r="25" />
-          </clipPath>
-          <g clipPath={`url(#art-clip-${x}-${y})`}>
-            {[-30, -20, -10, 0, 10, 20, 30].map((d) => (
-              <path key={d} d={`M${x + 38 + d} ${y + 76} L${x + 78 + d} ${y + 16}`} stroke={S} strokeWidth="1.25" />
-            ))}
-          </g>
-          <circle cx={x + 58} cy={y + 46} r="26" fill="none" stroke={P} strokeWidth="1.5" />
-        </g>
-      )
-    if (kind === 'spiral')
-      return (
-        <path
-          d={`M${x + 58} ${y + 46} m-4 0 a4 4 0 1 1 8 0 a8 8 0 1 1 -16 0 a12 12 0 1 1 24 0 a16 16 0 1 1 -32 0 a20 20 0 1 1 40 0`}
-          fill="none"
-          stroke={P}
-          strokeWidth="1.5"
-        />
-      )
-    return (
-      <g>
-        <path d={`M${x + 14} ${y + 72} L${x + 44} ${y + 34} L${x + 62} ${y + 54} L${x + 80} ${y + 26} L${x + 104} ${y + 72}`} fill="none" stroke={P} strokeWidth="1.5" />
-        <circle cx={x + 90} cy={y + 18} r="7" fill="none" stroke={S} strokeWidth="1.5" />
-      </g>
-    )
-  }
+  const rings = Array.from({ length: 17 }, (_, i) => 176 + i * 18)
   return (
-    <Frame id="art" label="Illustration: a gallery web page with a grid of framed pencil sketches">
-      <rect x="62" y="30" width="516" height="300" rx="14" fill={PANEL} stroke={S} strokeWidth="2" />
-      <path d="M62 64 H578" stroke={L} strokeWidth="2" />
-      {[84, 102, 120].map((x) => (
-        <circle key={x} cx={x} cy="47" r="5" fill={S} />
-      ))}
-      <Label x="320" y="52" anchor="middle" fill={P}>
-        gallery
+    <Frame id="art" label="Illustration: a spiral sketchbook with a page turning over the spiral and a pencil sketch on the open page">
+      {/* the pad */}
+      <rect x="160" y="78" width="320" height="244" rx="6" fill={PANEL} stroke={S} strokeWidth="2" />
+      <rect x="168" y="86" width="304" height="228" rx="3" fill="var(--raise)" />
+
+      {/* pencil sketch on the open page: hills, a sun and some hatching */}
+      <path d="M196 268 L252 196 L288 236 L326 176 L398 268" fill="none" stroke={P} strokeWidth="2" strokeLinejoin="round" />
+      <clipPath id="art-hill">
+        <path d="M252 196 L288 236 L326 176 L398 268 L196 268 Z" />
+      </clipPath>
+      <g clipPath="url(#art-hill)">
+        {Array.from({ length: 14 }, (_, i) => (
+          <path key={i} d={`M${200 + i * 16} 276 L${244 + i * 16} 170`} stroke={S} strokeWidth="1.25" />
+        ))}
+      </g>
+      <circle cx="414" cy="144" r="18" fill="none" stroke={P} strokeWidth="2" />
+      <path d="M196 284 H440" stroke={S} strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" />
+      <Label x="444" y="300" anchor="end" size={12}>
+        01 / 13
       </Label>
-      {frames.map(([x, y, kind], i) => (
-        <g key={`${x}-${y}`}>
-          <rect x={x} y={y} width="116" height="92" rx="4" fill="var(--ink)" stroke={i === 1 ? A : S} strokeWidth={i === 1 ? 2.5 : 1.5} />
-          {sketch(kind, x, y)}
+
+      {/* a page turning up over the spiral */}
+      <path d="M168 84 C 220 40, 400 30, 472 84 L 466 90 C 392 54, 236 60, 174 90 Z" fill={PANEL} stroke={S} strokeWidth="1.5" />
+      <path d="M180 82 C 240 52, 390 46, 460 82" fill="none" stroke={L} strokeWidth="1.5" />
+
+      {/* spiral wire */}
+      {rings.map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="96" r="2.6" fill="var(--ink)" />
+          <path d={`M${x - 4} 98 C ${x - 6} 74, ${x + 6} 74, ${x + 4} 98`} fill="none" stroke={P} strokeWidth="2.25" strokeLinecap="round" />
         </g>
       ))}
+
+      {/* pencil */}
+      <g transform="translate(548 96) rotate(32)">
+        <rect x="-9" y="0" width="18" height="150" rx="2" fill={A} />
+        <rect x="-9" y="-16" width="18" height="16" rx="3" fill={S} />
+        <path d="M-9 150 L0 178 L9 150 Z" fill={P} opacity="0.85" />
+        <path d="M-3 168 L0 178 L3 168 Z" fill="var(--ink)" />
+      </g>
     </Frame>
   )
 }

@@ -12,6 +12,7 @@ import Publications from './components/Publications.jsx'
 import Contact from './components/Contact.jsx'
 import Achievements from './components/Achievements.jsx'
 import Footer from './components/Footer.jsx'
+import BackToTop from './components/BackToTop.jsx'
 import CommandPalette from './components/CommandPalette.jsx'
 
 const has = (list) => Array.isArray(list) && list.length > 0
@@ -55,6 +56,7 @@ export default function App() {
         ))}
       </main>
       <Footer />
+      <BackToTop />
       <CommandPalette sections={sections.filter((s) => s.id !== 'home')} />
     </>
   )
