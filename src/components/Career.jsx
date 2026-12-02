@@ -131,6 +131,7 @@ function Roles({ roles }) {
               </span>
             )}
           </p>
+          {r.note && <p className="mt-1 text-sm text-fog">{r.note}</p>}
           {r.outcome && <p className="mt-2 font-medium leading-snug text-paper">{r.outcome}</p>}
           {r.points?.length > 0 && (
             <ul className="mt-3 space-y-2 text-fog">

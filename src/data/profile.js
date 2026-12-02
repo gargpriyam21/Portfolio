@@ -10,7 +10,7 @@
 export const profile = {
   // ---- Identity ----------------------------------------------------------
   name: 'Priyam Garg',
-  role: 'Software Development Engineer',
+  role: 'Software Development Engineer II',
   team: 'Agentic AI at AWS',
   location: 'Seattle, WA',
   experience: '4+ years', // industry experience, shown in the hero intro and the facts list
@@ -64,7 +64,7 @@ export const profile = {
     },
     growth: {
       title: '4+ years in industry',
-      steps: ['Technology Analyst', 'Software Engineer Intern', 'Software Engineer', 'Software Development Engineer'],
+      steps: ['Technology Analyst', 'Software Engineer Intern', 'Software Engineer', 'Software Development Engineer', 'Software Development Engineer II'],
     },
     graph: {
       title: 'Knowledge graphs at scale',
@@ -82,7 +82,7 @@ export const profile = {
     'Before industry I did research in deep learning and nature-inspired optimization, which led to four published papers.',
   ],
   facts: [
-    { label: 'Role', value: 'Software Development Engineer' },
+    { label: 'Role', value: 'Software Development Engineer II' },
     { label: 'Team', value: 'Agentic AI, AWS' },
     { label: 'Based in', value: 'Seattle, WA' },
     { label: 'Experience', value: '4+ years in industry' },
@@ -95,7 +95,7 @@ export const profile = {
     company: 'Amazon Web Services',
     logo: 'aws',
     mark: 'AWS',
-    role: 'Software Development Engineer',
+    role: 'Software Development Engineer II',
     dates: 'Since November 2024',
     location: 'Seattle, WA',
     summary:
@@ -160,9 +160,10 @@ export const profile = {
       story: 'From a managed service’s control plane to agentic AI.',
       roles: [
         {
-          title: 'Software Development Engineer',
+          title: 'Software Development Engineer II',
           team: 'Agentic AI',
           period: 'Now',
+          note: 'Promoted from Software Development Engineer in December 2026.',
           outcome: 'Building the AI agents that turn very large codebases into documentation, business rules and data lineage.',
           points: [
             'Made long-running agent pipelines faster, cheaper and able to recover from failure.',
